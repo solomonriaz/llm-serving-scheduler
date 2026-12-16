@@ -1,0 +1,41 @@
+{
+ "main": {
+  "capacity_requests_per_s": 0.6217773437500002,
+  "cost_model_held_out_mape": {
+   "decode": 0.3403859493015087,
+   "prefill": 0.23318249610471561
+  },
+  "train_load1.2_mean_latency_fcfs_over_sjf_predicted": 2.5039766471408744,
+  "train_load1.2_p99_latency_sjf_predicted_over_fcfs": 3.6911126139093238,
+  "held_out_load1.0_mean_latency_fcfs_over_sjf_predicted": 2.2854580057122216,
+  "share_of_oracle_gain_metadata_only": 0.8760385062691983,
+  "share_of_oracle_gain_hint_noise_0.5": 0.9766017918716101,
+  "static_unstable_at_every_load": true
+ },
+ "profile A": {
+  "capacity_requests_per_s": 1.1224609374999999,
+  "cost_model_held_out_mape": {
+   "decode": 0.08500737421860517,
+   "prefill": 0.14848075238905864
+  },
+  "train_load1.2_mean_latency_fcfs_over_sjf_predicted": 2.5488006159311882,
+  "train_load1.2_p99_latency_sjf_predicted_over_fcfs": 3.7263158480034675,
+  "held_out_load1.0_mean_latency_fcfs_over_sjf_predicted": 2.2928817183313024,
+  "share_of_oracle_gain_metadata_only": 0.8866804101440644,
+  "share_of_oracle_gain_hint_noise_0.5": 0.9698499865959306,
+  "static_unstable_at_every_load": true
+ },
+ "profile B": {
+  "capacity_requests_per_s": 0.5132812499999999,
+  "cost_model_held_out_mape": {
+   "decode": 0.22435668035380443,
+   "prefill": 0.31936593931243235
+  },
+  "train_load1.2_mean_latency_fcfs_over_sjf_predicted": 2.6091498032310336,
+  "train_load1.2_p99_latency_sjf_predicted_over_fcfs": 3.7087722791623885,
+  "held_out_load1.0_mean_latency_fcfs_over_sjf_predicted": 2.333360387819858,
+  "share_of_oracle_gain_metadata_only": 0.8712214685485268,
+  "share_of_oracle_gain_hint_noise_0.5": 0.9628019952874877,
+  "static_unstable_at_every_load": true
+ }
+}
