@@ -19,6 +19,11 @@ This repo answers four questions:
 - **The predictor needs very little.** A predictor that sees only metadata (task type, prompt length, max_tokens) gets **88%** of the gain of knowing true lengths. It still works on a held-out traffic mix with 1.5× longer outputs.
 - **These ratios are robust; the absolute seconds are not.** The ratios move by under 5% across three separate GPU profiles, while the profiles' capacities differ 2× (0.51–1.12 requests/s). This laptop's timings vary that much from run to run.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" alt="Shortest first helps the average and hurts the slowest requests. first come, first served 280.5 average, 597.7 p99; shortest predicted first 112.0 average, 2,206.2 p99; shortest first + aging 152.8 average, 880.8 p99">
+</picture>
+
 ## Method
 
 **Measured costs** ([`src/profile.py`](src/profile.py)). gpt2-medium in fp16 on MPS, with synchronised timers, warm-up, and the median of repeats.
