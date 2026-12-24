@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-only PyTorch: the default Linux wheels bundle CUDA (several GB).
+          touch requirements.txt
+          if grep -q '^torch' requirements.txt; then
+            pip install $(grep -E '^(torch|torchvision)(==|$)' requirements.txt) --index-url https://download.pytorch.org/whl/cpu
+          fi
+          pip install -r requirements.txt pytest
+      - name: Run tests
+        run: pytest -q
