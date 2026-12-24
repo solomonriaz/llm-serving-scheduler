@@ -1,5 +1,7 @@
 # Scheduling an LLM endpoint: batching, length prediction and starvation
 
+[![tests](https://github.com/solomonriaz/llm-serving-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/llm-serving-scheduler/actions/workflows/tests.yml)
+
 An inference server has more requests than GPU slots, and it chooses which waiting request to start next. Output lengths vary 100-fold (a one-word classification vs a 500-token essay), so the order matters. The usual proposal is shortest-job-first using a *predicted* output length.
 
 This repo answers four questions:
